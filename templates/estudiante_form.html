@@ -1,0 +1,48 @@
+<div class="mb-3">
+    <label class="form-label">Nombre completo</label>
+    <input type="text" class="form-control" name="nombre" value="{{ estudiante.nombre if estudiante else '' }}" required>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <label class="form-label">Año</label>
+        <input type="number" class="form-control" name="año" value="{{ estudiante.año if estudiante else '' }}" required min="1">
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Semestre</label>
+        <input type="number" class="form-control" name="semestre" value="{{ estudiante.semestre if estudiante else '' }}" required min="1" max="2">
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header bg-info text-white">
+        <h5>Información de Beca</h5>
+    </div>
+    <div class="card-body">
+        <div class="mb-3">
+            <label class="form-label">Tipo de beca</label>
+            <input type="text" class="form-control" name="tipo_beca" 
+                   value="{{ estudiante.beca.tipo if estudiante else 'Ninguna' }}">
+        </div>
+        
+        <div class="mb-3" id="porcentaje_container">
+            <label class="form-label">Porcentaje de beca</label>
+            <input type="number" step="0.01" class="form-control" name="porcentaje_beca" 
+                   value="{{ estudiante.beca.porcentaje if estudiante else 0 }}" min="0" max="100">
+        </div>
+        
+        <div class="mb-3" id="promedio_container">
+            <label class="form-label">Promedio mínimo requerido</label>
+            <input type="number" step="0.01" class="form-control" name="promedioMinimo" 
+                   value="{{ estudiante.beca.promedioMinimo if estudiante else 0 }}" min="0" max="100">
+        </div>
+    </div>
+</div>
+
+<script>
+// Este script ya no es necesario para mostrar/ocultar campos
+// Pero lo mantenemos por si necesitas otra funcionalidad JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    // Puedes agregar aquí otras inicializaciones si son necesarias
+});
+</script>

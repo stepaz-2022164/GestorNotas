@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2><i class="bi bi-bar-chart-fill"></i> Estadísticas Académicas</h2>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">
+                <i class="bi bi-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5>Rendimiento por Materia</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartMaterias"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5>Progreso Académico</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartProgreso"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-warning text-white">
+                    <h5>Progreso Académico</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartTareas"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Datos para los gráficos
+const materias = JSON.parse('{{ materias|tojson|safe }}');
+const promedios = {{ promedios|tojson|safe }};
+const tareasCount = {{ tareas_count|tojson|safe }};
+
+// Gráfico 1: Rendimiento por Materia
+new Chart(document.getElementById('chartMaterias'), {
+    type: 'bar',
+    data: {
+        labels: materias,
+        datasets: [{
+            label: 'Promedio (%)',
+            data: promedios,
+            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                title: { display: true, text: 'Porcentaje (%)' }
+            }
+        }
+    }
+});
+
+// Gráfico 2: Progreso General (Radar)
+new Chart(document.getElementById('chartProgreso'), {
+    type: 'radar',
+    data: {
+        labels: materias,
+        datasets: [{
+            label: 'Rendimiento',
+            data: promedios,
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+            pointBackgroundColor: 'rgba(75, 192, 192, 1)'
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            r: {
+                suggestedMin: 0,
+                suggestedMax: 100
+            }
+        }
+    }
+});
+
+// Gráfico 3: Distribución de Tareas (Doughnut)
+new Chart(document.getElementById('chartTareas'), {
+    type: 'doughnut',
+    data: {
+        labels: materias,
+        datasets: [{
+            data: tareasCount,
+            backgroundColor: [
+                '#FF6384', '#36A2EB', '#FFCE56', 
+                '#4BC0C0', '#9966FF', '#FF9F40'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'right' }
+        }
+    }
+});
+</script>
+{% endblock %}
